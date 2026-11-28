@@ -1,0 +1,51 @@
+═══════════════════════════════════════════════════════════════
+  SCHOOL MANAGEMENT SYSTEM – ONLINE / PRODUCTION READY
+═══════════════════════════════════════════════════════════════
+
+This package is ready to host on any server or cloud platform.
+
+───────────────────────────────────────────────────────────────
+REQUIREMENTS
+  • Python 3.8 or newer  (NO extra packages needed)
+  • OR Node.js 16+       (alternative server.js)
+
+───────────────────────────────────────────────────────────────
+LOCAL START
+
+  python3 server.py
+  → open http://localhost:3000
+
+  # change port
+  PORT=8080 python3 server.py
+
+───────────────────────────────────────────────────────────────
+DOCKER (recommended for production)
+
+  docker compose up -d --build
+
+  # or
+  docker build -t school-sms .
+  docker run -d -p 3000:3000 -v $(pwd)/data:/app/data school-sms
+
+───────────────────────────────────────────────────────────────
+DEFAULT LOGINS (change immediately)
+
+  admin    / admin123     → Administrator
+  head     / head123      → Head Teacher
+  bursar   / bursar123    → Bursar
+  dos      / dos123       → Director of Studies
+  teacher1 / teach123     → Teacher
+
+───────────────────────────────────────────────────────────────
+DATA
+  Shared database : data/database.json
+  Backups         : data/backups/
+
+  Always mount a persistent volume on /app/data (or the data
+  folder) when deploying to the cloud so your data survives
+  restarts.
+
+───────────────────────────────────────────────────────────────
+See README.md for full hosting instructions (Render, Railway,
+VPS, systemd, Nginx, etc.)
+═══════════════════════════════════════════════════════════════
